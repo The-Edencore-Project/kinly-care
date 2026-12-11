@@ -1,35 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Kinly Care</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
-    body { background: #f8f5f2; color: #3a2e25; min-height: 100vh; }
-    header { background: #fff; padding: 1.5rem; border-bottom: 1px solid #e8e4e0; text-align: center; }
-    h1 { font-size: 1.5rem; color: #5a4a3c; }
-    main { padding: 2rem; text-align: center; }
-    .status { background: #fff4e8; border-radius: 12px; padding: 2rem; max-width: 400px; margin: 0 auto; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kinly Care</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
+        body { background: #f8f5f2; color: #3a2e25; min-height: 100vh; padding: 24px; }
+        h1 { font-size: 28px; text-align: center; margin-bottom: 8px; }
+        .subtitle { text-align: center; color: #6b5b4f; margin-bottom: 40px; }
+        .card { background: #ffffff; border-radius: 20px; padding: 32px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 24px; }
+        .btn { display: block; width: 100%; padding: 20px; border: none; border-radius: 16px; font-size: 22px; font-weight: 500; cursor: pointer; margin-bottom: 20px; }
+        .btn-primary { background: #d8c7b8; color: #2f251d; }
+        .btn-secondary { background: #ede7e0; color: #3a2e25; }
+        input { width: 100%; padding: 20px; font-size: 22px; border: 2px solid #ddd4cc; border-radius: 16px; margin-bottom: 24px; }
+    </style>
 </head>
 <body>
-  <header>
     <h1>🤍 Kinly Care</h1>
-  </header>
-  <main>
-    <div class="status">
-      <h2>🚧 Building gently...</h2>
-      <p style="margin-top: 1rem; color: #7a6a5c;">
-        Private family care coordination<br>
-        Built on Edencore
-      </p>
+    <div class="subtitle">Organise the care. Share the load.</div>
+
+    <div class="card">
+        <button class="btn btn-primary" onclick="showCreate()">Create New Family Group</button>
+        <button class="btn btn-secondary" onclick="showJoin()">Join an Existing Group</button>
     </div>
-  </main>
-  <script type="module" src="../edencore/council.js"></script>
-  <script type="module" src="../edencore/voting.js"></script>
-  <script type="module" src="../edencore/reputation.js"></script>
-  <script type="module" src="../edencore/memory.js"></script>
-  <script type="module" src="../edencore/storage.js"></script>
+
+    <script>
+        function showCreate() {
+            const code = Math.floor(100000 + Math.random() * 900000);
+            alert('Your family invite code is:\n\n' + code + '\n\nShare this code with your family.');
+        }
+        function showJoin() {
+            const name = prompt('Enter your name:');
+            const code = prompt('Enter the 6-digit family invite code:');
+            if(name && code) {
+                alert('Welcome, ' + name + '!');
+            }
+        }
+    </script>
 </body>
 </html>
