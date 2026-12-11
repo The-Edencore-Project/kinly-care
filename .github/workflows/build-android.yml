@@ -32,12 +32,12 @@ jobs:
       - name: Sync web files to Android
         run: npx cap sync android
 
-      - name: Build APK
+      - name: Build Debug APK
         working-directory: android
         run: ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: kinly-care-release
-          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          name: kinly-care-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
