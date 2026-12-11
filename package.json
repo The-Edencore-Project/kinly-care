@@ -1,0 +1,13 @@
+{
+  "name": "kinly-care",
+  "version": "0.1.0",
+  "description": "Kinly Care — Shared family care coordination",
+  "scripts": {
+    "cap:sync": "npx cap sync"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/android": "^6.0.0"
+  }
+}
