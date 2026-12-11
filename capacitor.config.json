@@ -1,0 +1,8 @@
+{
+  "appId": "com.edencore.kinlycare",
+  "appName": "Kinly Care",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
