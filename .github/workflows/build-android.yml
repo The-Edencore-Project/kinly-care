@@ -29,8 +29,8 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
-      - name: Sync web files to Android
-        run: npx cap sync android
+      - name: FORCE Full Sync
+        run: npx cap sync --force android
 
       - name: Build Debug APK
         working-directory: android
