@@ -20,7 +20,7 @@
         .screen { display: none; max-width: 480px; margin: 0 auto; }
         .screen.active { display: block; }
         h1 { font-size: 32px; text-align: center; margin-bottom: 8px; font-weight: 500; }
-        .subtitle { text-align: center; color: var(--text-muted); margin-bottom: 60px; font-size: 17px; }
+        .subtitle { text-align: center; color: var(--text-muted); margin-bottom: 40px; font-size: 17px; }
         .card { background: var(--card); border-radius: 20px; padding: 32px 24px; box-shadow: 0 2px 12px var(--shadow); }
         .btn {
             display: block; width: 100%; padding: 18px; border: none; border-radius: 14px;
@@ -32,17 +32,32 @@
         .btn-secondary { background: var(--secondary); color: var(--text); }
         .btn-small { padding: 12px 20px; font-size: 16px; width: auto; display: inline-block; margin: 4px; }
         .btn-accent { background: var(--accent); color: white; }
-        .btn-claim { background: #e6efe6; color: #2e7d32; font-size: 15px; padding: 8px 16px; border-radius: 8px; margin: 0; width: auto; }
-        .btn-unclaim { background: #f0e6e6; color: #8b2e2e; font-size: 15px; padding: 8px 16px; border-radius: 8px; margin: 0; width: auto; }
+        .btn-claim { background: #e6efe6; color: #2e7d32; font-size: 15px; padding: 8px 16px; border-radius: 8px; margin: 0; width: auto; border: none; cursor: pointer; }
+        .btn-unclaim { background: #f0e6e6; color: #8b2e2e; font-size: 15px; padding: 8px 16px; border-radius: 8px; margin: 0; width: auto; border: none; cursor: pointer; }
         .input {
             width: 100%; padding: 16px; border: 1px solid #d1c7bc; border-radius: 10px;
             font-size: 17px; background: white; margin-bottom: 16px;
         }
         .input:focus { outline: none; border-color: var(--accent); }
+        .code-container { position: relative; }
         .code-display {
             font-size: 42px; font-weight: 600; letter-spacing: 8px;
             text-align: center; padding: 24px; background: var(--secondary);
             border-radius: 12px; margin: 24px 0;
+            user-select: text; -webkit-user-select: text;
+        }
+        .code-hint {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 8px;
+        }
+        .hidden-textarea {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            opacity: 0;
+            pointer-events: none;
         }
         .btn-row { text-align: center; margin-top: 8px; }
         .back-link {
@@ -68,9 +83,27 @@
         .task-text { font-size: 16px; margin-bottom: 6px; }
         .task-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
         .task-claimed { opacity: 0.85; }
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.75);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 999;
+        }
+        .toast.show { opacity: 1; }
     </style>
 </head>
 <body>
+
+    <div id="toast" class="toast"></div>
 
     <div id="screen-welcome" class="screen active">
         <h1>🤍 Kinly Care</h1>
@@ -106,21 +139,22 @@
     <div id="screen-code" class="screen">
         <h1>Family Created</h1>
         <p class="subtitle">Share this code with your family</p>
-        <div class="card">
+        <div class="card code-container">
+            <textarea id="copy-textarea" class="hidden-textarea" readonly></textarea>
             <p style="text-align:center; font-size:18px; margin-bottom:8px;">Invite Code</p>
-            <div class="code-display" id="invite-code">------</div>
+            <div class="code-display" id="invite-code" onclick="selectCode()">------</div>
+            <p class="code-hint">💡 Tap and hold the code above to select and copy it</p>
             <div class="btn-row">
                 <button class="btn btn-small btn-accent" onclick="copyCode()">📋 Copy Code</button>
                 <button class="btn btn-small btn-secondary" onclick="shareCode()">↗️ Share</button>
             </div>
-            <p style="text-align:center; margin-top:16px; color:var(--text-muted); font-size:14px;">If copy fails, simply write the code down</p>
-            <button class="btn btn-primary" style="margin-top:16px;" onclick="goToDashboard()">Go to Family Hub</button>
+            <button class="btn btn-primary" style="margin-top:24px;" onclick="goToDashboard()">Go to Family Hub</button>
         </div>
     </div>
 
     <div id="screen-join" class="screen">
         <h1>Join Family</h1>
-        <p class="subtitle">What should your family call you?</p>
+        <p class="subtitle">Enter the 6‑digit code shared with you</p>
         <div class="card">
             <input type="text" id="join-name" class="input" placeholder="Your name">
             <input type="text" id="join-code" class="input" placeholder="6‑digit code" maxlength="6">
@@ -157,6 +191,13 @@
             currentScreen = id;
         }
 
+        function showToast(message, duration = 2500) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), duration);
+        }
+
         function goToGroupName() {
             userName = document.getElementById('your-name').value.trim();
             if (!userName) { alert('Please enter your name'); return; }
@@ -167,22 +208,57 @@
             groupName = document.getElementById('group-name').value.trim() || 'Family Hub';
             inviteCode = Math.floor(100000 + Math.random() * 900000).toString();
             document.getElementById('invite-code').textContent = inviteCode;
+            document.getElementById('copy-textarea').value = inviteCode;
             saveGroup();
             showScreen('code');
         }
 
+        function selectCode() {
+            const codeEl = document.getElementById('invite-code');
+            const selection = window.getSelection();
+            const range = document.createRange();
+            range.selectNodeContents(codeEl);
+            selection.removeAllRanges();
+            selection.addRange(range);
+            showToast('Code selected — tap and hold to copy ✅');
+        }
+
         function copyCode() {
-            navigator.clipboard.writeText(inviteCode).then(() => {
-                alert('Code copied! Send it to your family ✅');
-            }).catch(() => {
-                alert('Copy failed. The invite code is: ' + inviteCode);
-            });
+            const textarea = document.getElementById('copy-textarea');
+            textarea.value = inviteCode;
+            textarea.select();
+            
+            // Method 1: Modern Clipboard API
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(inviteCode).then(() => {
+                    showToast('Code copied! ✅');
+                }).catch(() => fallbackCopy());
+            } else {
+                fallbackCopy();
+            }
+        }
+
+        function fallbackCopy() {
+            const textarea = document.getElementById('copy-textarea');
+            textarea.select();
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast('Code copied! ✅');
+                } else {
+                    showToast('Copy not available — please write it down: ' + inviteCode);
+                }
+            } catch (err) {
+                showToast('Copy not available — please write it down: ' + inviteCode);
+            }
         }
 
         function shareCode() {
             const text = userName + ' has invited you to join "' + groupName + '" on Kinly Care:\nCode: ' + inviteCode;
             if (navigator.share) {
-                navigator.share({ title: 'Kinly Care Invite', text: text });
+                navigator.share({ title: 'Kinly Care Invite', text: text }).catch(() => {
+                    copyCode();
+                });
             } else {
                 copyCode();
             }
@@ -248,7 +324,7 @@
         function renderTasks() {
             const list = document.getElementById('task-list');
             if (tasks.length === 0) {
-                list.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:24px;">Nothing added yet. Add something above to get started ✨</p>';
+                list.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:40px 24px;">Nothing added yet. Add something above to get started ✨</p>';
                 return;
             }
             
@@ -271,25 +347,4 @@
         function escapeHtml(str) {
             const div = document.createElement('div');
             div.textContent = str;
-            return div.innerHTML;
-        }
-
-        function saveGroup() {
-            localStorage.setItem('kinly_group', JSON.stringify({
-                name: groupName,
-                code: inviteCode,
-                createdBy: userName
-            }));
-        }
-
-        function saveTasks() {
-            localStorage.setItem('kinly_tasks', JSON.stringify(tasks));
-        }
-
-        function loadTasks() {
-            const saved = localStorage.getItem('kinly_tasks');
-            if (saved) tasks = JSON.parse(saved);
-        }
-    </script>
-</body>
-</html>
+           
