@@ -7,85 +7,131 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
         :root {
-            --bg: #f8f5f0;
+            --bg: #faf5ee;
             --card: #ffffff;
             --text: #4a3f35;
             --text-muted: #86786a;
-            --primary: #d9c7b8;
-            --secondary: #e8e2d9;
-            --accent: #5f9ea0;
-            --shadow: rgba(74, 63, 53, 0.08);
+            --primary: #e0d2c0;
+            --secondary: #e9e4db;
+            --accent: #6b9a9c;
+            --shadow: rgba(74, 63, 53, 0.06);
         }
-        body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 24px; }
-        .screen { display: none; max-width: 480px; margin: 0 auto; }
+        html, body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 48px 24px 24px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .screen {
+            display: none;
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
         .screen.active { display: block; }
-        h1 { font-size: 32px; text-align: center; margin-bottom: 8px; font-weight: 500; }
-        .subtitle { text-align: center; color: var(--text-muted); margin-bottom: 40px; font-size: 17px; }
-        .card { background: var(--card); border-radius: 20px; padding: 32px 24px; box-shadow: 0 2px 12px var(--shadow); }
-        .btn {
-            display: block; width: 100%; padding: 18px; border: none; border-radius: 14px;
-            font-size: 19px; font-weight: 500; cursor: pointer; margin-bottom: 20px;
-            transition: opacity 0.2s;
+        
+        /* ✅ Fix: ensure welcome screen sits on top with nothing covering it */
+        #screen-welcome {
+            text-align: center;
+            padding-top: 40px;
+            z-index: 99;
+            position: relative;
         }
+        
+        .heart-icon { font-size: 48px; margin-bottom: 8px; }
+        h1 { font-size: 34px; font-weight: 500; margin-bottom: 8px; }
+        .tagline { font-size: 18px; color: var(--text-muted); margin-bottom: 48px; }
+        
+        .button-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 32px 24px;
+            box-shadow: 0 2px 12px var(--shadow);
+            margin-bottom: 32px;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 16px;
+            transition: opacity 0.15s;
+            position: relative;
+            z-index: 1;
+            pointer-events: auto;
+        }
+        .btn:last-child { margin-bottom: 0; }
         .btn:active { opacity: 0.85; }
         .btn-primary { background: var(--primary); color: var(--text); }
         .btn-secondary { background: var(--secondary); color: var(--text); }
-        .btn-small { padding: 12px 20px; font-size: 16px; width: auto; display: inline-block; margin: 4px; }
-        .btn-accent { background: var(--accent); color: white; }
-        .btn-claim { background: #e6efe6; color: #2e7d32; font-size: 15px; padding: 8px 16px; border-radius: 8px; margin: 0; width: auto; border: none; cursor: pointer; }
-        .btn-unclaim { background: #f0e6e6; color: #8b2e2e; font-size: 15px; padding: 8px 16px; border-radius: 8px; margin: 0; width: auto; border: none; cursor: pointer; }
+        
+        .note-text {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        
+        /* Rest of screens */
+        h2 { font-size: 26px; text-align: center; margin-bottom: 8px; font-weight: 500; }
+        .subtitle { text-align: center; color: var(--text-muted); margin-bottom: 32px; font-size: 16px; }
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 28px 20px;
+            box-shadow: 0 2px 12px var(--shadow);
+            margin-bottom: 24px;
+        }
         .input {
-            width: 100%; padding: 16px; border: 1px solid #d1c7bc; border-radius: 10px;
-            font-size: 17px; background: white; margin-bottom: 16px;
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d1c7bc;
+            border-radius: 10px;
+            font-size: 17px;
+            background: white;
+            margin-bottom: 16px;
         }
         .input:focus { outline: none; border-color: var(--accent); }
-        .code-container { position: relative; }
-        .code-display {
-            font-size: 42px; font-weight: 600; letter-spacing: 8px;
-            text-align: center; padding: 24px; background: var(--secondary);
-            border-radius: 12px; margin: 24px 0;
-            user-select: text; -webkit-user-select: text;
-        }
-        .code-hint {
+        .back-link {
             text-align: center;
-            color: var(--text-muted);
-            font-size: 14px;
-            margin-top: 8px;
+            color: var(--accent);
+            margin-top: 16px;
+            cursor: pointer;
+            font-size: 16px;
         }
-        .hidden-textarea {
-            position: absolute;
-            left: -9999px;
-            top: 0;
-            opacity: 0;
-            pointer-events: none;
+        .code-display {
+            font-size: 40px;
+            font-weight: 600;
+            letter-spacing: 6px;
+            text-align: center;
+            padding: 24px;
+            background: var(--secondary);
+            border-radius: 10px;
+            margin: 16px 0;
+            user-select: text;
+        }
+        .btn-small {
+            padding: 10px 18px;
+            font-size: 16px;
+            width: auto;
+            display: inline-block;
+            margin: 4px;
+            background: var(--accent);
+            color: white;
+            border-radius: 8px;
         }
         .btn-row { text-align: center; margin-top: 8px; }
-        .back-link {
-            text-align: center; color: var(--accent); margin-top: 24px;
-            cursor: pointer; font-size: 16px;
-        }
-        .group-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e8e2d9;
-        }
-        .group-name { font-size: 22px; font-weight: 500; }
-        .date-display { color: var(--text-muted); font-size: 15px; }
-        .add-task-row { margin-bottom: 24px; }
-        .task-input {
-            width: 100%; padding: 14px 16px; border: 1px solid #d1c7bc; border-radius: 10px;
-            font-size: 16px; background: white;
-        }
-        .task-input:focus { outline: none; border-color: var(--accent); }
-        .task-item {
-            background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px;
-            border-left: 3px solid var(--accent);
-        }
-        .task-text { font-size: 16px; margin-bottom: 6px; }
-        .task-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
-        .task-claimed { opacity: 0.85; }
+        .hidden-textarea { position: absolute; left: -9999px; opacity: 0; }
         .toast {
             position: fixed;
-            bottom: 40px;
+            bottom: 60px;
             left: 50%;
             transform: translateX(-50%);
             background: rgba(0,0,0,0.75);
@@ -95,31 +141,57 @@
             font-size: 15px;
             opacity: 0;
             transition: opacity 0.3s;
+            z-index: 9999;
             pointer-events: none;
-            z-index: 999;
         }
         .toast.show { opacity: 1; }
+        .group-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #e8e2d9;
+        }
+        .group-name { font-size: 22px; font-weight: 500; }
+        .date-display { color: var(--text-muted); font-size: 14px; }
+        .task-input {
+            width: 100%; padding: 12px 14px; border: 1px solid #d1c7bc; border-radius: 10px;
+            font-size: 16px; background: white; margin-bottom: 20px;
+        }
+        .task-item {
+            background: white; border-radius: 10px; padding: 14px; margin-bottom: 10px;
+            border-left: 3px solid var(--accent);
+        }
+        .task-text { font-size: 16px; margin-bottom: 4px; }
+        .task-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+        .btn-claim {
+            background: #e6efe6; color: #2e7d32; font-size: 15px; padding: 6px 14px;
+            border-radius: 6px; border: none; cursor: pointer;
+        }
+        .btn-unclaim {
+            background: #f0e6e6; color: #8b2e2e; font-size: 15px; padding: 6px 14px;
+            border-radius: 6px; border: none; cursor: pointer;
+        }
     </style>
 </head>
 <body>
 
     <div id="toast" class="toast"></div>
 
+    <!-- ✅ WELCOME SCREEN — fixed z-index so buttons work -->
     <div id="screen-welcome" class="screen active">
-        <h1>🤍 Kinly Care</h1>
-        <p class="subtitle">Organise the care. Share the load.</p>
-        <div class="card">
+        <div class="heart-icon">🤍</div>
+        <h1>Kinly Care</h1>
+        <p class="tagline">Organise the care. Share the load.</p>
+        
+        <div class="button-card">
             <button class="btn btn-primary" onclick="showScreen('create-name')">Create Family</button>
             <button class="btn btn-secondary" onclick="showScreen('join')">Join Family</button>
         </div>
-        <p style="text-align:center; margin-top:24px; color:var(--text-muted); font-size:14px;">
-            Private family groups. Only invited members can join.
-        </p>
+        
+        <p class="note-text">Private family groups. Only invited members can join.</p>
     </div>
 
     <div id="screen-create-name" class="screen">
-        <h1>Create Family</h1>
-        <p class="subtitle">What should your family call you?</p>
+        <h2>Create Family</h2>
+        <p class="subtitle">What should we call you?</p>
         <div class="card">
             <input type="text" id="your-name" class="input" placeholder="Your name">
             <button class="btn btn-primary" onclick="goToGroupName()">Continue</button>
@@ -128,32 +200,35 @@
     </div>
 
     <div id="screen-group-name" class="screen">
-        <h1>Name Your Family</h1>
-        <p class="subtitle">e.g. "Mum's Care", "Nana", "Dad's Care"</p>
+        <h2>Name Your Family</h2>
+        <p class="subtitle">e.g. "Mum's Care", "Citizen Jane"</p>
         <div class="card">
             <input type="text" id="group-name" class="input" placeholder="Family name">
             <button class="btn btn-primary" onclick="generateCode()">Create Family</button>
+            <div class="back-link" onclick="showScreen('create-name')">← Back</div>
         </div>
     </div>
 
     <div id="screen-code" class="screen">
-        <h1>Family Created</h1>
-        <p class="subtitle">Share this code with your family</p>
-        <div class="card code-container">
+        <h2>Family Created</h2>
+        <p class="subtitle">Share this code with family</p>
+        <div class="card">
             <textarea id="copy-textarea" class="hidden-textarea" readonly></textarea>
-            <p style="text-align:center; font-size:18px; margin-bottom:8px;">Invite Code</p>
+            <p style="text-align:center; margin-bottom:8px;">Invite Code</p>
             <div class="code-display" id="invite-code" onclick="selectCode()">------</div>
-            <p class="code-hint">💡 Tap and hold the code above to select and copy it</p>
+            <p style="text-align:center; font-size:14px; color:var(--text-muted); margin-bottom:16px;">
+                Tap and hold to copy, or write it down
+            </p>
             <div class="btn-row">
-                <button class="btn btn-small btn-accent" onclick="copyCode()">📋 Copy Code</button>
-                <button class="btn btn-small btn-secondary" onclick="shareCode()">↗️ Share</button>
+                <button class="btn btn-small" onclick="copyCode()">📋 Copy Code</button>
+                <button class="btn btn-small" onclick="shareCode()">↗️ Share</button>
             </div>
-            <button class="btn btn-primary" style="margin-top:24px;" onclick="goToDashboard()">Go to Family Hub</button>
+            <button class="btn btn-primary" style="margin-top:20px;" onclick="goToDashboard()">Go to Family Hub</button>
         </div>
     </div>
 
     <div id="screen-join" class="screen">
-        <h1>Join Family</h1>
+        <h2>Join Family</h2>
         <p class="subtitle">Enter the 6‑digit code shared with you</p>
         <div class="card">
             <input type="text" id="join-name" class="input" placeholder="Your name">
@@ -170,16 +245,11 @@
                 <div class="date-display" id="today-date"></div>
             </div>
         </div>
-
-        <div class="add-task-row">
-            <input type="text" id="new-task" class="task-input" placeholder="What needs doing? Tap to add..." onkeypress="if(event.key==='Enter')addTask()">
-        </div>
-
+        <input type="text" id="new-task" class="task-input" placeholder="What needs doing? Tap to add..." onkeypress="if(event.key==='Enter')addTask()">
         <div id="task-list"></div>
     </div>
 
     <script>
-        let currentScreen = 'welcome';
         let userName = '';
         let groupName = '';
         let inviteCode = '';
@@ -188,14 +258,14 @@
         function showScreen(id) {
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById('screen-' + id).classList.add('active');
-            currentScreen = id;
+            window.scrollTo(0, 0);
         }
 
-        function showToast(message, duration = 2500) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), duration);
+        function showToast(msg, dur = 2500) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), dur);
         }
 
         function goToGroupName() {
@@ -209,59 +279,42 @@
             inviteCode = Math.floor(100000 + Math.random() * 900000).toString();
             document.getElementById('invite-code').textContent = inviteCode;
             document.getElementById('copy-textarea').value = inviteCode;
-            saveGroup();
+            saveData();
             showScreen('code');
         }
 
         function selectCode() {
-            const codeEl = document.getElementById('invite-code');
-            const selection = window.getSelection();
-            const range = document.createRange();
-            range.selectNodeContents(codeEl);
-            selection.removeAllRanges();
-            selection.addRange(range);
-            showToast('Code selected — tap and hold to copy ✅');
+            const sel = window.getSelection();
+            const r = document.createRange();
+            r.selectNodeContents(document.getElementById('invite-code'));
+            sel.removeAllRanges();
+            sel.addRange(r);
+            showToast('Code selected ✅');
         }
 
         function copyCode() {
-            const textarea = document.getElementById('copy-textarea');
-            textarea.value = inviteCode;
-            textarea.select();
-            
-            // Method 1: Modern Clipboard API
+            const ta = document.getElementById('copy-textarea');
+            ta.value = inviteCode;
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(inviteCode).then(() => {
-                    showToast('Code copied! ✅');
-                }).catch(() => fallbackCopy());
+                navigator.clipboard.writeText(inviteCode).then(() => showToast('Copied! ✅')).catch(() => fallbackCopy(ta));
             } else {
-                fallbackCopy();
+                fallbackCopy(ta);
             }
         }
 
-        function fallbackCopy() {
-            const textarea = document.getElementById('copy-textarea');
-            textarea.select();
+        function fallbackCopy(ta) {
+            ta.select();
             try {
-                const successful = document.execCommand('copy');
-                if (successful) {
-                    showToast('Code copied! ✅');
-                } else {
-                    showToast('Copy not available — please write it down: ' + inviteCode);
-                }
-            } catch (err) {
-                showToast('Copy not available — please write it down: ' + inviteCode);
+                document.execCommand('copy') ? showToast('Copied! ✅') : showToast('Please write it down: ' + inviteCode);
+            } catch {
+                showToast('Please write it down: ' + inviteCode);
             }
         }
 
         function shareCode() {
-            const text = userName + ' has invited you to join "' + groupName + '" on Kinly Care:\nCode: ' + inviteCode;
-            if (navigator.share) {
-                navigator.share({ title: 'Kinly Care Invite', text: text }).catch(() => {
-                    copyCode();
-                });
-            } else {
-                copyCode();
-            }
+            const text = userName + ' invited you to "' + groupName + '" on Kinly Care:\nCode: ' + inviteCode;
+            if (navigator.share) navigator.share({ title: 'Kinly Invite', text }).catch(() => copyCode());
+            else copyCode();
         }
 
         function goToDashboard() {
@@ -274,7 +327,6 @@
             const code = document.getElementById('join-code').value.trim();
             if (!name) { alert('Please enter your name'); return; }
             if (!code || code.length !== 6) { alert('Please enter a valid 6‑digit code'); return; }
-            
             userName = name;
             groupName = 'Family Hub';
             initDashboard();
@@ -283,68 +335,50 @@
 
         function initDashboard() {
             document.getElementById('display-group-name').textContent = groupName;
-            const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-            document.getElementById('today-date').textContent = today;
-            
-            loadTasks();
+            document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+            loadData();
             renderTasks();
         }
 
         function addTask() {
-            const input = document.getElementById('new-task');
-            const text = input.value.trim();
+            const inp = document.getElementById('new-task');
+            const text = inp.value.trim();
             if (!text) return;
-            
-            tasks.push({
-                id: Date.now(),
-                text: text,
-                addedBy: userName,
-                claimedBy: null
-            });
-            
-            input.value = '';
-            saveTasks();
+            tasks.push({ id: Date.now(), text, addedBy: userName, claimedBy: null });
+            inp.value = '';
+            saveData();
             renderTasks();
         }
 
         function claimTask(id) {
-            const task = tasks.find(t => t.id === id);
-            if (!task) return;
-            
-            if (task.claimedBy === userName) {
-                task.claimedBy = null;
-            } else if (!task.claimedBy) {
-                task.claimedBy = userName;
-            }
-            
-            saveTasks();
+            const t = tasks.find(x => x.id === id);
+            if (!t) return;
+            t.claimedBy = t.claimedBy === userName ? null : (t.claimedBy || userName);
+            saveData();
             renderTasks();
         }
 
         function renderTasks() {
             const list = document.getElementById('task-list');
             if (tasks.length === 0) {
-                list.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:40px 24px;">Nothing added yet. Add something above to get started ✨</p>';
+                list.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:40px 20px;">Nothing yet. Add something above ✨</p>';
                 return;
             }
-            
-            list.innerHTML = tasks.map(task => {
-                const claimed = !!task.claimedBy;
-                return `
-                    <div class="task-item ${claimed ? 'task-claimed' : ''}">
-                        <div class="task-text">${escapeHtml(task.text)}</div>
-                        <div class="task-meta">Added by ${escapeHtml(task.addedBy)}</div>
-                        ${claimed 
-                            ? `<div class="task-meta">✅ ${escapeHtml(task.claimedBy)} is doing this</div>
-                               <button class="btn-unclaim" onclick="claimTask(${task.id})">Undo / Unclaim</button>`
-                            : `<button class="btn-claim" onclick="claimTask(${task.id})">I'll do this</button>`
-                        }
-                    </div>
-                `;
-            }).join('');
+            list.innerHTML = tasks.map(t => `
+                <div class="task-item">
+                    <div class="task-text">${escapeHtml(t.text)}</div>
+                    <div class="task-meta">Added by ${escapeHtml(t.addedBy)}</div>
+                    ${t.claimedBy
+                        ? `<div class="task-meta">✅ ${escapeHtml(t.claimedBy)} is doing this</div>
+                           <button class="btn-unclaim" onclick="claimTask(${t.id})">Undo</button>`
+                        : `<button class="btn-claim" onclick="claimTask(${t.id})">I'll do this</button>`
+                    }
+                </div>
+            `).join('');
         }
 
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-           
+        function escapeHtml(s) {
+            const d = document.createElement('div'); d.textContent = s; return d.innerHTML;
+        }
+
+       
