@@ -48,19 +48,6 @@
             text-align: center; color: var(--accent); margin-top: 24px;
             cursor: pointer; font-size: 16px;
         }
-        .modal-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex;
-            align-items: center; justify-content: center; padding: 24px; z-index: 100;
-        }
-        .modal {
-            background: var(--card); border-radius: 16px; padding: 28px; width: 100%;
-            max-width: 360px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-        }
-        .modal h3 { text-align: center; margin-bottom: 16px; font-weight: 500; }
-        .modal-buttons { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
-        .modal-btn { padding: 10px 20px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
-        .modal-btn.cancel { background: #eee; color: var(--text); }
-        .modal-btn.ok { background: var(--accent); color: white; }
         .group-header {
             display: flex; justify-content: space-between; align-items: center;
             margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e8e2d9;
@@ -81,28 +68,25 @@
         .task-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
         .task-claimed { opacity: 0.7; }
         .task-claimed .task-text { text-decoration: line-through; }
-        .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
-    <!-- SCREEN 1: Welcome -->
     <div id="screen-welcome" class="screen active">
         <h1>🤍 Kinly Care</h1>
         <p class="subtitle">Organise the care. Share the load.</p>
         <div class="card">
-            <button class="btn btn-primary" onclick="showScreen('create-name')">Create New Family Group</button>
-            <button class="btn btn-secondary" onclick="showScreen('join')">Join an Existing Group</button>
+            <button class="btn btn-primary" onclick="showScreen('create-name')">Create Family</button>
+            <button class="btn btn-secondary" onclick="showScreen('join')">Join Family</button>
         </div>
         <p style="text-align:center; margin-top:24px; color:var(--text-muted); font-size:14px;">
             Private family groups. Only invited members can join.
         </p>
     </div>
 
-    <!-- SCREEN: Create — Your Name -->
     <div id="screen-create-name" class="screen">
-        <h1>Create Group</h1>
-        <p class="subtitle">What should we call you?</p>
+        <h1>Create Family</h1>
+        <p class="subtitle">What should your family call you?</p>
         <div class="card">
             <input type="text" id="your-name" class="input" placeholder="Your name">
             <button class="btn btn-primary" onclick="goToGroupName()">Continue</button>
@@ -110,54 +94,50 @@
         </div>
     </div>
 
-    <!-- SCREEN: Create — Group Name -->
     <div id="screen-group-name" class="screen">
-        <h1>Name Your Group</h1>
+        <h1>Name Your Family</h1>
         <p class="subtitle">e.g. "Mum's Care", "Nana", "Dad's Care"</p>
         <div class="card">
-            <input type="text" id="group-name" class="input" placeholder="Family group name">
-            <button class="btn btn-primary" onclick="generateCode()">Create Group</button>
+            <input type="text" id="group-name" class="input" placeholder="Family name">
+            <button class="btn btn-primary" onclick="generateCode()">Create Family</button>
         </div>
     </div>
 
-    <!-- SCREEN: Code Display (Modal style but full screen for now) -->
     <div id="screen-code" class="screen">
-        <h1>Group Created</h1>
+        <h1>Family Created</h1>
         <p class="subtitle">Share this code with your family</p>
         <div class="card">
-            <p style="text-align:center; font-size:18px; margin-bottom:8px;">Your family invite code is:</p>
+            <p style="text-align:center; font-size:18px; margin-bottom:8px;">Invite Code</p>
             <div class="code-display" id="invite-code">------</div>
             <div class="btn-row">
                 <button class="btn btn-small btn-accent" onclick="copyCode()">📋 Copy Code</button>
                 <button class="btn btn-small btn-secondary" onclick="shareCode()">↗️ Share</button>
             </div>
-            <button class="btn btn-primary" style="margin-top:32px;" onclick="goToDashboard()">Go to Group</button>
+            <button class="btn btn-primary" style="margin-top:32px;" onclick="goToDashboard()">Go to Family Hub</button>
         </div>
     </div>
 
-    <!-- SCREEN: Join -->
     <div id="screen-join" class="screen">
-        <h1>Join a Group</h1>
-        <p class="subtitle">Enter your name and the 6-digit code</p>
+        <h1>Join Family</h1>
+        <p class="subtitle">What should your family call you?</p>
         <div class="card">
             <input type="text" id="join-name" class="input" placeholder="Your name">
-            <input type="text" id="join-code" class="input" placeholder="6-digit code" maxlength="6">
-            <button class="btn btn-primary" onclick="joinGroup()">Join Group</button>
+            <input type="text" id="join-code" class="input" placeholder="6‑digit code" maxlength="6">
+            <button class="btn btn-primary" onclick="joinGroup()">Join Family</button>
             <div class="back-link" onclick="showScreen('welcome')">← Back</div>
         </div>
     </div>
 
-    <!-- SCREEN: Dashboard -->
     <div id="screen-dashboard" class="screen">
         <div class="group-header">
             <div>
-                <div class="group-name" id="display-group-name">Family Group</div>
+                <div class="group-name" id="display-group-name">Family Hub</div>
                 <div class="date-display" id="today-date"></div>
             </div>
         </div>
 
         <div class="add-task-row">
-            <input type="text" id="new-task" class="task-input" placeholder="What needs doing today? Tap to add..." onkeypress="if(event.key==='Enter')addTask()">
+            <input type="text" id="new-task" class="task-input" placeholder="What needs doing? Tap to add..." onkeypress="if(event.key==='Enter')addTask()">
         </div>
 
         <div id="task-list"></div>
@@ -183,7 +163,7 @@
         }
 
         function generateCode() {
-            groupName = document.getElementById('group-name').value.trim() || 'Family Group';
+            groupName = document.getElementById('group-name').value.trim() || 'Family Hub';
             inviteCode = Math.floor(100000 + Math.random() * 900000).toString();
             document.getElementById('invite-code').textContent = inviteCode;
             saveGroup();
@@ -192,7 +172,7 @@
 
         function copyCode() {
             navigator.clipboard.writeText(inviteCode).then(() => {
-                alert('Code copied! Send it to your family on WhatsApp ✅');
+                alert('Code copied! Send it to your family ✅');
             }).catch(() => {
                 alert('Code: ' + inviteCode + ' — please copy it manually');
             });
@@ -216,11 +196,10 @@
             const name = document.getElementById('join-name').value.trim();
             const code = document.getElementById('join-code').value.trim();
             if (!name) { alert('Please enter your name'); return; }
-            if (!code || code.length !== 6) { alert('Please enter a valid 6-digit code'); return; }
+            if (!code || code.length !== 6) { alert('Please enter a valid 6‑digit code'); return; }
             
-            // In a full version we'd validate the code here
             userName = name;
-            groupName = 'Family Group'; // Would come from server in full version
+            groupName = 'Family Hub';
             initDashboard();
             showScreen('dashboard');
         }
@@ -243,8 +222,7 @@
                 id: Date.now(),
                 text: text,
                 addedBy: userName,
-                claimedBy: null,
-                completed: false
+                claimedBy: null
             });
             
             input.value = '';
@@ -254,10 +232,9 @@
 
         function claimTask(id) {
             const task = tasks.find(t => t.id === id);
-            if (!task || task.completed) return;
+            if (!task) return;
             
             if (task.claimedBy === userName) {
-                // Unclaim
                 task.claimedBy = null;
             } else if (!task.claimedBy) {
                 task.claimedBy = userName;
@@ -270,7 +247,7 @@
         function renderTasks() {
             const list = document.getElementById('task-list');
             if (tasks.length === 0) {
-                list.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:24px;">No tasks yet. Add one above to get started ✨</p>';
+                list.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:24px;">Nothing added yet. Add something above to get started ✨</p>';
                 return;
             }
             
