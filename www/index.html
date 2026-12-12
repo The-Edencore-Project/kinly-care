@@ -5,37 +5,311 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Kinly Care</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
-        body { background: #f8f5f2; color: #3a2e25; min-height: 100vh; padding: 24px; }
-        h1 { font-size: 28px; text-align: center; margin-bottom: 8px; }
-        .subtitle { text-align: center; color: #6b5b4f; margin-bottom: 40px; }
-        .card { background: #ffffff; border-radius: 20px; padding: 32px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 24px; }
-        .btn { display: block; width: 100%; padding: 20px; border: none; border-radius: 16px; font-size: 22px; font-weight: 500; cursor: pointer; margin-bottom: 20px; }
-        .btn-primary { background: #d8c7b8; color: #2f251d; }
-        .btn-secondary { background: #ede7e0; color: #3a2e25; }
-        input { width: 100%; padding: 20px; font-size: 22px; border: 2px solid #ddd4cc; border-radius: 16px; margin-bottom: 24px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        :root {
+            --bg: #f8f5f0;
+            --card: #ffffff;
+            --text: #4a3f35;
+            --text-muted: #86786a;
+            --primary: #d9c7b8;
+            --secondary: #e8e2d9;
+            --accent: #5f9ea0;
+            --shadow: rgba(74, 63, 53, 0.08);
+        }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 24px; }
+        .screen { display: none; max-width: 480px; margin: 0 auto; }
+        .screen.active { display: block; }
+        h1 { font-size: 32px; text-align: center; margin-bottom: 8px; font-weight: 500; }
+        .subtitle { text-align: center; color: var(--text-muted); margin-bottom: 60px; font-size: 17px; }
+        .card { background: var(--card); border-radius: 20px; padding: 32px 24px; box-shadow: 0 2px 12px var(--shadow); }
+        .btn {
+            display: block; width: 100%; padding: 18px; border: none; border-radius: 14px;
+            font-size: 19px; font-weight: 500; cursor: pointer; margin-bottom: 20px;
+            transition: opacity 0.2s;
+        }
+        .btn:active { opacity: 0.85; }
+        .btn-primary { background: var(--primary); color: var(--text); }
+        .btn-secondary { background: var(--secondary); color: var(--text); }
+        .btn-small { padding: 12px 20px; font-size: 16px; width: auto; display: inline-block; margin: 4px; }
+        .btn-accent { background: var(--accent); color: white; }
+        .btn-claim { background: #e6efe6; color: #2e7d32; font-size: 15px; padding: 8px 16px; border-radius: 8px; margin: 0; width: auto; }
+        .input {
+            width: 100%; padding: 16px; border: 1px solid #d1c7bc; border-radius: 10px;
+            font-size: 17px; background: white; margin-bottom: 16px;
+        }
+        .input:focus { outline: none; border-color: var(--accent); }
+        .code-display {
+            font-size: 42px; font-weight: 600; letter-spacing: 8px;
+            text-align: center; padding: 24px; background: var(--secondary);
+            border-radius: 12px; margin: 24px 0;
+        }
+        .btn-row { text-align: center; margin-top: 8px; }
+        .back-link {
+            text-align: center; color: var(--accent); margin-top: 24px;
+            cursor: pointer; font-size: 16px;
+        }
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex;
+            align-items: center; justify-content: center; padding: 24px; z-index: 100;
+        }
+        .modal {
+            background: var(--card); border-radius: 16px; padding: 28px; width: 100%;
+            max-width: 360px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .modal h3 { text-align: center; margin-bottom: 16px; font-weight: 500; }
+        .modal-buttons { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
+        .modal-btn { padding: 10px 20px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        .modal-btn.cancel { background: #eee; color: var(--text); }
+        .modal-btn.ok { background: var(--accent); color: white; }
+        .group-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e8e2d9;
+        }
+        .group-name { font-size: 22px; font-weight: 500; }
+        .date-display { color: var(--text-muted); font-size: 15px; }
+        .add-task-row { margin-bottom: 24px; }
+        .task-input {
+            width: 100%; padding: 14px 16px; border: 1px solid #d1c7bc; border-radius: 10px;
+            font-size: 16px; background: white;
+        }
+        .task-input:focus { outline: none; border-color: var(--accent); }
+        .task-item {
+            background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px;
+            border-left: 3px solid var(--accent);
+        }
+        .task-text { font-size: 16px; margin-bottom: 6px; }
+        .task-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+        .task-claimed { opacity: 0.7; }
+        .task-claimed .task-text { text-decoration: line-through; }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
-    <h1>🤍 Kinly Care</h1>
-    <div class="subtitle">Organise the care. Share the load.</div>
 
-    <div class="card">
-        <button class="btn btn-primary" onclick="showCreate()">Create New Family Group</button>
-        <button class="btn btn-secondary" onclick="showJoin()">Join an Existing Group</button>
+    <!-- SCREEN 1: Welcome -->
+    <div id="screen-welcome" class="screen active">
+        <h1>🤍 Kinly Care</h1>
+        <p class="subtitle">Organise the care. Share the load.</p>
+        <div class="card">
+            <button class="btn btn-primary" onclick="showScreen('create-name')">Create New Family Group</button>
+            <button class="btn btn-secondary" onclick="showScreen('join')">Join an Existing Group</button>
+        </div>
+        <p style="text-align:center; margin-top:24px; color:var(--text-muted); font-size:14px;">
+            Private family groups. Only invited members can join.
+        </p>
+    </div>
+
+    <!-- SCREEN: Create — Your Name -->
+    <div id="screen-create-name" class="screen">
+        <h1>Create Group</h1>
+        <p class="subtitle">What should we call you?</p>
+        <div class="card">
+            <input type="text" id="your-name" class="input" placeholder="Your name">
+            <button class="btn btn-primary" onclick="goToGroupName()">Continue</button>
+            <div class="back-link" onclick="showScreen('welcome')">← Back</div>
+        </div>
+    </div>
+
+    <!-- SCREEN: Create — Group Name -->
+    <div id="screen-group-name" class="screen">
+        <h1>Name Your Group</h1>
+        <p class="subtitle">e.g. "Mum's Care", "Nana", "Dad's Care"</p>
+        <div class="card">
+            <input type="text" id="group-name" class="input" placeholder="Family group name">
+            <button class="btn btn-primary" onclick="generateCode()">Create Group</button>
+        </div>
+    </div>
+
+    <!-- SCREEN: Code Display (Modal style but full screen for now) -->
+    <div id="screen-code" class="screen">
+        <h1>Group Created</h1>
+        <p class="subtitle">Share this code with your family</p>
+        <div class="card">
+            <p style="text-align:center; font-size:18px; margin-bottom:8px;">Your family invite code is:</p>
+            <div class="code-display" id="invite-code">------</div>
+            <div class="btn-row">
+                <button class="btn btn-small btn-accent" onclick="copyCode()">📋 Copy Code</button>
+                <button class="btn btn-small btn-secondary" onclick="shareCode()">↗️ Share</button>
+            </div>
+            <button class="btn btn-primary" style="margin-top:32px;" onclick="goToDashboard()">Go to Group</button>
+        </div>
+    </div>
+
+    <!-- SCREEN: Join -->
+    <div id="screen-join" class="screen">
+        <h1>Join a Group</h1>
+        <p class="subtitle">Enter your name and the 6-digit code</p>
+        <div class="card">
+            <input type="text" id="join-name" class="input" placeholder="Your name">
+            <input type="text" id="join-code" class="input" placeholder="6-digit code" maxlength="6">
+            <button class="btn btn-primary" onclick="joinGroup()">Join Group</button>
+            <div class="back-link" onclick="showScreen('welcome')">← Back</div>
+        </div>
+    </div>
+
+    <!-- SCREEN: Dashboard -->
+    <div id="screen-dashboard" class="screen">
+        <div class="group-header">
+            <div>
+                <div class="group-name" id="display-group-name">Family Group</div>
+                <div class="date-display" id="today-date"></div>
+            </div>
+        </div>
+
+        <div class="add-task-row">
+            <input type="text" id="new-task" class="task-input" placeholder="What needs doing today? Tap to add..." onkeypress="if(event.key==='Enter')addTask()">
+        </div>
+
+        <div id="task-list"></div>
     </div>
 
     <script>
-        function showCreate() {
-            const code = Math.floor(100000 + Math.random() * 900000);
-            alert('Your family invite code is:\n\n' + code + '\n\nShare this code with your family.');
+        let currentScreen = 'welcome';
+        let userName = '';
+        let groupName = '';
+        let inviteCode = '';
+        let tasks = [];
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen-' + id).classList.add('active');
+            currentScreen = id;
         }
-        function showJoin() {
-            const name = prompt('Enter your name:');
-            const code = prompt('Enter the 6-digit family invite code:');
-            if(name && code) {
-                alert('Welcome, ' + name + '!');
+
+        function goToGroupName() {
+            userName = document.getElementById('your-name').value.trim();
+            if (!userName) { alert('Please enter your name'); return; }
+            showScreen('group-name');
+        }
+
+        function generateCode() {
+            groupName = document.getElementById('group-name').value.trim() || 'Family Group';
+            inviteCode = Math.floor(100000 + Math.random() * 900000).toString();
+            document.getElementById('invite-code').textContent = inviteCode;
+            saveGroup();
+            showScreen('code');
+        }
+
+        function copyCode() {
+            navigator.clipboard.writeText(inviteCode).then(() => {
+                alert('Code copied! Send it to your family on WhatsApp ✅');
+            }).catch(() => {
+                alert('Code: ' + inviteCode + ' — please copy it manually');
+            });
+        }
+
+        function shareCode() {
+            const text = userName + ' has invited you to join "' + groupName + '" on Kinly Care:\nCode: ' + inviteCode;
+            if (navigator.share) {
+                navigator.share({ title: 'Kinly Care Invite', text: text });
+            } else {
+                copyCode();
             }
+        }
+
+        function goToDashboard() {
+            initDashboard();
+            showScreen('dashboard');
+        }
+
+        function joinGroup() {
+            const name = document.getElementById('join-name').value.trim();
+            const code = document.getElementById('join-code').value.trim();
+            if (!name) { alert('Please enter your name'); return; }
+            if (!code || code.length !== 6) { alert('Please enter a valid 6-digit code'); return; }
+            
+            // In a full version we'd validate the code here
+            userName = name;
+            groupName = 'Family Group'; // Would come from server in full version
+            initDashboard();
+            showScreen('dashboard');
+        }
+
+        function initDashboard() {
+            document.getElementById('display-group-name').textContent = groupName;
+            const today = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+            document.getElementById('today-date').textContent = today;
+            
+            loadTasks();
+            renderTasks();
+        }
+
+        function addTask() {
+            const input = document.getElementById('new-task');
+            const text = input.value.trim();
+            if (!text) return;
+            
+            tasks.push({
+                id: Date.now(),
+                text: text,
+                addedBy: userName,
+                claimedBy: null,
+                completed: false
+            });
+            
+            input.value = '';
+            saveTasks();
+            renderTasks();
+        }
+
+        function claimTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (!task || task.completed) return;
+            
+            if (task.claimedBy === userName) {
+                // Unclaim
+                task.claimedBy = null;
+            } else if (!task.claimedBy) {
+                task.claimedBy = userName;
+            }
+            
+            saveTasks();
+            renderTasks();
+        }
+
+        function renderTasks() {
+            const list = document.getElementById('task-list');
+            if (tasks.length === 0) {
+                list.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:24px;">No tasks yet. Add one above to get started ✨</p>';
+                return;
+            }
+            
+            list.innerHTML = tasks.map(task => {
+                const claimed = !!task.claimedBy;
+                return `
+                    <div class="task-item ${claimed ? 'task-claimed' : ''}">
+                        <div class="task-text">${escapeHtml(task.text)}</div>
+                        <div class="task-meta">Added by ${escapeHtml(task.addedBy)}</div>
+                        ${claimed 
+                            ? `<div class="task-meta">✅ ${escapeHtml(task.claimedBy)} is doing this</div>`
+                            : `<button class="btn-claim" onclick="claimTask(${task.id})">I'll do this</button>`
+                        }
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function saveGroup() {
+            localStorage.setItem('kinly_group', JSON.stringify({
+                name: groupName,
+                code: inviteCode,
+                createdBy: userName
+            }));
+        }
+
+        function saveTasks() {
+            localStorage.setItem('kinly_tasks', JSON.stringify(tasks));
+        }
+
+        function loadTasks() {
+            const saved = localStorage.getItem('kinly_tasks');
+            if (saved) tasks = JSON.parse(saved);
         }
     </script>
 </body>
