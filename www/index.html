@@ -33,6 +33,7 @@
         .btn-small { padding: 12px 20px; font-size: 16px; width: auto; display: inline-block; margin: 4px; }
         .btn-accent { background: var(--accent); color: white; }
         .btn-claim { background: #e6efe6; color: #2e7d32; font-size: 15px; padding: 8px 16px; border-radius: 8px; margin: 0; width: auto; }
+        .btn-unclaim { background: #f0e6e6; color: #8b2e2e; font-size: 15px; padding: 8px 16px; border-radius: 8px; margin: 0; width: auto; }
         .input {
             width: 100%; padding: 16px; border: 1px solid #d1c7bc; border-radius: 10px;
             font-size: 17px; background: white; margin-bottom: 16px;
@@ -66,8 +67,7 @@
         }
         .task-text { font-size: 16px; margin-bottom: 6px; }
         .task-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
-        .task-claimed { opacity: 0.7; }
-        .task-claimed .task-text { text-decoration: line-through; }
+        .task-claimed { opacity: 0.85; }
     </style>
 </head>
 <body>
@@ -113,7 +113,8 @@
                 <button class="btn btn-small btn-accent" onclick="copyCode()">📋 Copy Code</button>
                 <button class="btn btn-small btn-secondary" onclick="shareCode()">↗️ Share</button>
             </div>
-            <button class="btn btn-primary" style="margin-top:32px;" onclick="goToDashboard()">Go to Family Hub</button>
+            <p style="text-align:center; margin-top:16px; color:var(--text-muted); font-size:14px;">If copy fails, simply write the code down</p>
+            <button class="btn btn-primary" style="margin-top:16px;" onclick="goToDashboard()">Go to Family Hub</button>
         </div>
     </div>
 
@@ -174,7 +175,7 @@
             navigator.clipboard.writeText(inviteCode).then(() => {
                 alert('Code copied! Send it to your family ✅');
             }).catch(() => {
-                alert('Code: ' + inviteCode + ' — please copy it manually');
+                alert('Copy failed. The invite code is: ' + inviteCode);
             });
         }
 
@@ -258,7 +259,8 @@
                         <div class="task-text">${escapeHtml(task.text)}</div>
                         <div class="task-meta">Added by ${escapeHtml(task.addedBy)}</div>
                         ${claimed 
-                            ? `<div class="task-meta">✅ ${escapeHtml(task.claimedBy)} is doing this</div>`
+                            ? `<div class="task-meta">✅ ${escapeHtml(task.claimedBy)} is doing this</div>
+                               <button class="btn-unclaim" onclick="claimTask(${task.id})">Undo / Unclaim</button>`
                             : `<button class="btn-claim" onclick="claimTask(${task.id})">I'll do this</button>`
                         }
                     </div>
