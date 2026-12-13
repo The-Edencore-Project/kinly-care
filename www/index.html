@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Kinly Care</title>
-
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,151 +15,76 @@
         <div class="heart-icon">🤍</div>
         <h1>Kinly Care</h1>
         <p class="tagline">Organise the care. Share the load.</p>
-
         <div class="card">
-            <button id="btn-create" class="btn btn-primary">
-                Create Family
-            </button>
-
-            <button id="btn-join" class="btn btn-secondary">
-                Join Family
-            </button>
+            <button id="btn-create" class="btn btn-primary">Create Family</button>
+            <button id="btn-join" class="btn btn-secondary">Join Family</button>
         </div>
-
-        <p class="note-text">
-            Private family groups. Only invited members can join.
-        </p>
+        <p class="note-text">Private family groups. Only invited members can join.</p>
     </div>
 
-    <!-- CREATE NAME -->
+    <!-- CREATE NAME SCREEN -->
     <div id="screen-create-name" class="screen">
         <h2 class="center-text">Create Family</h2>
         <p class="subtitle">What should we call you?</p>
-
         <div class="card">
-            <input id="your-name" class="input" placeholder="Your name">
-            <button id="btn-continue-name" class="btn btn-primary">
-                Continue
-            </button>
-
-            <div id="back-to-welcome-1" class="back-link">
-                ← Back
-            </div>
+            <input type="text" id="your-name" class="input" placeholder="Your name">
+            <button id="btn-continue-name" class="btn btn-primary">Continue</button>
+            <div class="back-link" id="back-to-welcome-1">← Back</div>
         </div>
     </div>
 
-    <!-- GROUP NAME -->
+    <!-- GROUP NAME SCREEN -->
     <div id="screen-group-name" class="screen">
         <h2 class="center-text">Name Your Family</h2>
-        <p class="subtitle">e.g. Mum's Care</p>
-
+        <p class="subtitle">e.g. "Mum's Care", "Citizen Jane"</p>
         <div class="card">
-            <input id="group-name" class="input" placeholder="Family name">
-
-            <button id="btn-create-code" class="btn btn-primary">
-                Create Family
-            </button>
-
-            <div id="back-to-name" class="back-link">
-                ← Back
-            </div>
+            <input type="text" id="group-name" class="input" placeholder="Family name">
+            <button id="btn-create-code" class="btn btn-primary">Create Family</button>
+            <div class="back-link" id="back-to-name">← Back</div>
         </div>
     </div>
 
-    <!-- INVITE CODE -->
+    <!-- CODE SCREEN -->
     <div id="screen-code" class="screen">
         <h2 class="center-text">Family Created</h2>
         <p class="subtitle">Share this code with family</p>
-
         <div class="card center-text">
-
-            <textarea
-                id="copy-textarea"
-                class="hidden-textarea"
-                readonly></textarea>
-
+            <textarea id="copy-textarea" class="hidden-textarea" readonly></textarea>
             <p>Invite Code</p>
-
-            <div id="invite-code" class="code-display"></div>
-
+            <div class="code-display" id="invite-code"></div>
+            <p class="note-text">Tap and hold to copy, or write it down</p>
             <div class="btn-row">
-                <button id="btn-copy" class="btn btn-small">
-                    📋 Copy Code
-                </button>
-
-                <button id="btn-share" class="btn btn-small">
-                    ↗️ Share
-                </button>
+                <button id="btn-copy" class="btn btn-small">📋 Copy Code</button>
+                <button id="btn-share" class="btn btn-small">↗️ Share</button>
             </div>
-
-            <button id="btn-dashboard"
-                    class="btn btn-primary">
-                Go to Family Hub
-            </button>
-
+            <button id="btn-dashboard" class="btn btn-primary" style="margin-top:20px;">Go to Family Hub</button>
         </div>
     </div>
 
-    <!-- JOIN -->
+    <!-- JOIN SCREEN -->
     <div id="screen-join" class="screen">
-
         <h2 class="center-text">Join Family</h2>
-
-        <p class="subtitle">
-            Enter the 6-digit code shared with you
-        </p>
-
+        <p class="subtitle">Enter the 6‑digit code shared with you</p>
         <div class="card">
-
-            <input id="join-name"
-                   class="input"
-                   placeholder="Your name">
-
-            <input id="join-code"
-                   class="input"
-                   maxlength="6"
-                   placeholder="6-digit code">
-
-            <button id="btn-join-go"
-                    class="btn btn-primary">
-                Join Family
-            </button>
-
-            <div id="back-to-welcome-2"
-                 class="back-link">
-                ← Back
-            </div>
-
+            <input type="text" id="join-name" class="input" placeholder="Your name">
+            <input type="text" id="join-code" class="input" placeholder="6‑digit code" maxlength="6">
+            <button id="btn-join-go" class="btn btn-primary">Join Family</button>
+            <div class="back-link" id="back-to-welcome-2">← Back</div>
         </div>
-
     </div>
 
-    <!-- DASHBOARD -->
+    <!-- DASHBOARD SCREEN -->
     <div id="screen-dashboard" class="screen">
-
         <div class="group-header">
-
             <div>
-                <div id="display-group-name"
-                     class="group-name">
-                    Family Hub
-                </div>
-
-                <div id="today-date"
-                     class="date-display"></div>
+                <div class="group-name" id="display-group-name">Family Hub</div>
+                <div class="date-display" id="today-date"></div>
             </div>
-
         </div>
-
-        <input id="new-task"
-               class="task-input"
-               placeholder="What needs doing? Tap to add...">
-
+        <input type="text" id="new-task" class="task-input" placeholder="What needs doing? Tap to add...">
         <div id="task-list"></div>
-
     </div>
 
-    <script src="app.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
