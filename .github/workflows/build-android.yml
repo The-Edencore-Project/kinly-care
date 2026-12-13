@@ -6,7 +6,6 @@ on:
 
 jobs:
   build:
-    name: Build & Release APK
     runs-on: ubuntu-latest
 
     steps:
@@ -31,30 +30,12 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Build Android APK
+      - name: Build APK
         working-directory: android
         run: ./gradlew assembleDebug
 
-      - name: Prepare APK info
-        id: apk-info
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          BUILD_DATE=$(date +'%Y%m%d-%H%M')
-          APK_NAME="kinly-care-v${VERSION}-${BUILD_DATE}.apk"
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
-          echo "build_date=$BUILD_DATE" >> $GITHUB_OUTPUT
-          echo "apk_name=$APK_NAME" >> $GITHUB_OUTPUT
-
-      - name: Create Release
-        uses: softprops/action-gh-release@v2
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: v${{ steps.apk-info.outputs.version }}-${{ steps.apk-info.outputs.build_date }}
-          name: Kinly Care ${{ steps.apk-info.outputs.version }} (${{ steps.apk-info.outputs.build_date }})
-          body: |
-            📦 Automatic build from ${{ github.sha }}
-            ✅ Ready for testing
-          files: |
-            android/app/build/outputs/apk/debug/app-debug.apk
-          fail_on_unmatched_files: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: kinly-care-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
