@@ -39,3 +39,4 @@ jobs:
         with:
           name: kinly-care-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
