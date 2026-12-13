@@ -142,6 +142,7 @@ function renderTasks() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
+    // ALL event listeners AND auto‑launch together, inside ONE listener
     document.getElementById('btn-create').addEventListener('click', () => showScreen('create-name'));
     document.getElementById('btn-join').addEventListener('click', () => showScreen('join'));
     document.getElementById('btn-continue-name').addEventListener('click', goToGroupName);
@@ -156,14 +157,8 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('new-task').addEventListener('keydown', function(e) {
         if(e.key === 'Enter') addTask();
     });
-});
 
-// Auto-return to last group on app launch
-document.addEventListener('DOMContentLoaded', function() {
-    // ... all your existing event listeners ...
-
-    // ↓ ADD THIS NEW BLOCK ↓
-    // On app launch: skip to dashboard if we already have a group
+    // Auto‑return to last group on app launch
     const savedGroup = localStorage.getItem('kinly-groupName');
     const savedUser = localStorage.getItem('kinly-userName');
     if (savedGroup && savedUser) {
@@ -176,4 +171,3 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 100);
     }
 });
-
