@@ -157,3 +157,23 @@ document.addEventListener('DOMContentLoaded', function() {
         if(e.key === 'Enter') addTask();
     });
 });
+
+// Auto-return to last group on app launch
+document.addEventListener('DOMContentLoaded', function() {
+    // ... all your existing event listeners ...
+
+    // ↓ ADD THIS NEW BLOCK ↓
+    // On app launch: skip to dashboard if we already have a group
+    const savedGroup = localStorage.getItem('kinly-groupName');
+    const savedUser = localStorage.getItem('kinly-userName');
+    if (savedGroup && savedUser) {
+        userName = savedUser;
+        groupName = savedGroup;
+        inviteCode = localStorage.getItem('kinly-inviteCode') || '';
+        setTimeout(() => {
+            initDashboard();
+            showScreen('dashboard');
+        }, 100);
+    }
+});
+
