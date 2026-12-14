@@ -7,185 +7,196 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="app-container">
 
-        <!-- Welcome Screen -->
-        <div id="screen-welcome" class="screen active">
-            <div class="center-content">
-                <div class="heart-icon">🤍</div>
+<div class="app-container">
 
-                <h1>Kinly Care</h1>
+    <div id="screen-welcome" class="screen active">
+        <div class="center-content">
+            <div class="heart-icon">🤍</div>
 
-                <p class="tagline">
-                    Organise the care. Share the load.
-                </p>
+            <h1>Kinly Care</h1>
 
-                <div class="button-stack">
-                    <button id="btn-create" class="btn-primary">
-                        Create Family
-                    </button>
+            <p class="tagline">
+                Organise the care. Share the load.
+            </p>
 
-                    <button id="btn-join" class="btn-secondary">
-                        Join Family
-                    </button>
-                </div>
-
-                <p class="quiet-note">
-                    Private family groups. Only invited members can join.
-                </p>
-            </div>
-        </div>
-
-        <!-- Name Entry -->
-        <div id="screen-name-entry" class="screen">
-            <div class="center-content">
-
-                <button id="btn-back-name" class="back-link">
-                    ← Back
+            <div class="button-stack">
+                <button id="btn-create" class="btn-primary">
+                    Create Family
                 </button>
 
-                <h2>Create Family</h2>
-
-                <p class="subheading">
-                    What should we call you?
-                </p>
-
-                <input
-                    type="text"
-                    id="input-name"
-                    class="text-input"
-                    placeholder="Your name">
-
-                <button id="btn-name-next" class="btn-primary">
-                    Continue
-                </button>
-
-            </div>
-        </div>
-
-        <!-- Family Name -->
-        <div id="screen-family-name" class="screen">
-            <div class="center-content">
-
-                <button id="btn-back-family" class="back-link">
-                    ← Back
-                </button>
-
-                <h2>Family Name</h2>
-
-                <p class="subheading">
-                    What's this family called?
-                </p>
-
-                <input
-                    type="text"
-                    id="input-family-name"
-                    class="text-input"
-                    placeholder="e.g. Jane's Care">
-
-                <button id="btn-family-next" class="btn-primary">
-                    Create Invite Code
-                </button>
-
-            </div>
-        </div>
-
-        <!-- Family Created -->
-        <div id="screen-created" class="screen">
-            <div class="center-content">
-
-                <button id="btn-back-code" class="back-link">
-                    ← Back
-                </button>
-
-                <h2>Family Created ✅</h2>
-
-                <p class="subheading">
-                    Share this code with family members
-                </p>
-
-                <div class="code-box">
-
-                    <div class="code-label">
-                        Invite Code
-                    </div>
-
-                    <div id="invite-code-display" class="code-value">
-                        ------
-                    </div>
-
-                    <button id="btn-copy-code" class="btn-small">
-                        📋 Copy Code
-                    </button>
-
-                </div>
-
-                <p class="quiet-note">
-                    Give this 6-digit code to anyone who needs to join.
-                </p>
-
-                <button onclick="openHub()" class="btn-primary">
-                    Go to Family Hub →
-                </button>
-
-            </div>
-        </div>
-
-        <!-- Join Family -->
-        <div id="screen-join-entry" class="screen">
-            <div class="center-content">
-
-                <button id="btn-back-to-welcome-join" class="back-link">
-                    ← Back
-                </button>
-
-                <h2>Join Family</h2>
-
-                <p class="subheading">
-                    Enter the 6-digit code shared with you
-                </p>
-
-                <input
-                    type="text"
-                    id="join-name"
-                    class="text-input"
-                    placeholder="Your name">
-
-                <input
-                    type="text"
-                    id="join-code"
-                    class="text-input"
-                    maxlength="6"
-                    placeholder="6-digit code">
-
-                <button id="btn-join-now" class="btn-primary">
+                <button id="btn-join" class="btn-secondary">
                     Join Family
                 </button>
-
             </div>
+
+            <p class="quiet-note">
+                Private family groups. Only invited members can join.
+            </p>
         </div>
+    </div>
 
-        <!-- Family Hub -->
-        <div id="screen-hub" class="screen">
+    <div id="screen-name-entry" class="screen">
+        <div class="center-content">
 
-            <div class="hub-header">
+            <button id="btn-back-name" class="back-link">
+                ← Back
+            </button>
 
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;width:100%;">
+            <h2>Create Family</h2>
 
-                    <div>
-                        <h2 id="hub-group-name">Family</h2>
-                        <p id="date-today" class="date-today"></p>
-                    </div>
+            <p class="subheading">
+                What should we call you?
+            </p>
 
-                    <button id="btn-leave-family" class="quiet-link">
-                        Leave Family
-                    </button>
+            <input
+                type="text"
+                id="input-name"
+                class="text-input"
+                placeholder="Your name">
 
+            <button id="btn-name-next" class="btn-primary">
+                Continue
+            </button>
+
+        </div>
+    </div>
+
+    <div id="screen-family-name" class="screen">
+        <div class="center-content">
+
+            <button id="btn-back-family" class="back-link">
+                ← Back
+            </button>
+
+            <h2>Family Name</h2>
+
+            <p class="subheading">
+                What's this family called?
+            </p>
+
+            <input
+                type="text"
+                id="input-family-name"
+                class="text-input"
+                placeholder="e.g. Jane's Care">
+
+            <button id="btn-family-next" class="btn-primary">
+                Create Invite Code
+            </button>
+
+        </div>
+    </div>
+
+    <div id="screen-created" class="screen">
+        <div class="center-content">
+
+            <button id="btn-back-code" class="back-link">
+                ← Back
+            </button>
+
+            <h2>Family Created ✅</h2>
+
+            <p class="subheading">
+                Share this code with family members
+            </p>
+
+            <div class="code-box">
+
+                <div class="code-label">
+                    Invite Code
                 </div>
 
+                <div id="invite-code-display" class="code-value">
+                    ------
+                </div>
+
+                <button id="btn-copy-code" class="btn-small">
+                    📋 Copy Code
+                </button>
+
             </div>
 
-            <div class="hub-body">
+            <p class="quiet-note">
+                Give this 6-digit code to anyone who needs to join.
+            </p>
+
+            <button onclick="openHub()" class="btn-primary">
+                Go to Family Hub →
+            </button>
+
+        </div>
+    </div>
+
+    <div id="screen-join-entry" class="screen">
+        <div class="center-content">
+
+            <button id="btn-back-to-welcome-join" class="back-link">
+                ← Back
+            </button>
+
+            <h2>Join Family</h2>
+
+            <p class="subheading">
+                Enter the 6-digit code shared with you
+            </p>
+
+            <input
+                type="text"
+                id="join-name"
+                class="text-input"
+                placeholder="Your name">
+
+            <input
+                type="text"
+                id="join-code"
+                class="text-input"
+                maxlength="6"
+                placeholder="6-digit code">
+
+            <button id="btn-join-now" class="btn-primary">
+                Join Family
+            </button>
+
+        </div>
+    </div>
+
+    <div id="screen-hub" class="screen">
+
+        <div class="hub-header">
+
+            <div class="hub-title-row">
+
+                <div>
+                    <h2 id="hub-group-name">Family</h2>
+                    <p id="date-today" class="date-today"></p>
+                </div>
+
+                <button id="btn-leave-family" class="quiet-link">
+                    Leave Family
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hub-nav">
+
+            <button class="hub-tab active">
+                Tasks
+            </button>
+
+            <button class="hub-tab">
+                Family
+            </button>
+
+        </div>
+
+        <div class="hub-body">
+
+            <div class="section-card">
+
+                <h3>Tasks</h3>
 
                 <div class="add-task-row">
 
@@ -205,31 +216,69 @@
 
             </div>
 
-        </div>
+            <div class="section-card">
 
-        <!-- Toast -->
-        <div id="toast" class="toast"></div>
+                <h3>Family Members</h3>
+
+                <div id="family-members">
+
+                    <div class="member-card">
+
+                        <div>
+                            <strong>You</strong>
+                            <div class="member-role">
+                                Primary Caregiver
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="add-task-row">
+
+                    <input
+                        type="text"
+                        id="new-member"
+                        class="text-input"
+                        placeholder="Add family member">
+
+                    <button
+                        id="btn-add-member"
+                        class="btn-add">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
 
-    <script src="script.js"></script>
+    <div id="toast" class="toast"></div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const dateEl = document.getElementById('date-today');
+</div>
 
-            if (dateEl) {
-                dateEl.textContent = new Date().toLocaleDateString(
-                    'en-GB',
-                    {
-                        weekday: 'long',
-                        day: 'numeric',
-                        month: 'long'
-                    }
-                );
+<script src="script.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const dateEl = document.getElementById('date-today');
+
+    if (dateEl) {
+        dateEl.textContent = new Date().toLocaleDateString(
+            'en-GB',
+            {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
             }
-        });
-    </script>
+        );
+    }
+});
+</script>
 
 </body>
 </html>
