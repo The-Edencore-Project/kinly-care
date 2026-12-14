@@ -5,7 +5,7 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: #FAF6F0;
     color: #4A4036;
     min-height: 100vh;
@@ -16,13 +16,12 @@ body {
     margin: 0 auto;
     min-height: 100vh;
     background-color: #FAF6F0;
-    position: relative;
 }
 
 .screen {
     display: none;
-    padding: 24px;
     min-height: 100vh;
+    padding: 24px;
 }
 
 .screen.active {
@@ -69,37 +68,42 @@ h2 {
     margin-bottom: 32px;
 }
 
-.btn-primary, .btn-secondary {
+.btn-primary,
+.btn-secondary {
     width: 100%;
     padding: 16px;
-    font-size: 18px;
     border: none;
     border-radius: 12px;
-    cursor: pointer;
+    font-size: 18px;
     font-weight: 500;
+    cursor: pointer;
 }
 
 .btn-primary {
-    background-color: #E8D9C5;
+    background: #E8D9C5;
     color: #4A4036;
 }
 
 .btn-secondary {
-    background-color: #EDE6DB;
+    background: #EDE6DB;
     color: #5C5349;
 }
 
-.btn-primary:active, .btn-secondary:active {
-    opacity: 0.8;
+.btn-primary:active,
+.btn-secondary:active,
+.btn-small:active,
+.btn-claim:active,
+.btn-add:active {
+    opacity: 0.85;
 }
 
 .text-input {
     width: 100%;
     padding: 14px 16px;
-    font-size: 17px;
     border: 1px solid #D9CDBC;
     border-radius: 10px;
-    background-color: #FFFCF8;
+    background: #FFFCF8;
+    font-size: 17px;
     margin-bottom: 16px;
 }
 
@@ -109,15 +113,15 @@ h2 {
 }
 
 .code-box {
-    background-color: #F3EDE4;
+    background: #F3EDE4;
     padding: 24px;
     border-radius: 12px;
     margin: 24px 0;
 }
 
 .code-label {
-    font-size: 14px;
     color: #867B6E;
+    font-size: 14px;
     margin-bottom: 8px;
 }
 
@@ -131,44 +135,129 @@ h2 {
 
 .btn-small {
     padding: 8px 16px;
-    font-size: 15px;
-    background-color: #D9CDBC;
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    background: #D9CDBC;
     color: #4A4036;
+    font-size: 15px;
 }
 
 .back-link {
     background: none;
     border: none;
     color: #867B6E;
-    font-size: 16px;
     cursor: pointer;
-    padding: 0;
     margin-bottom: 24px;
-    display: inline-block;
-}
-
-.back-link:hover {
-    color: #4A4036;
+    font-size: 16px;
 }
 
 .quiet-link {
     background: none;
     border: none;
     color: #867B6E;
-    font-size: 14px;
     cursor: pointer;
-    padding: 4px 8px;
-}
-
-.quiet-link:hover {
-    color: #A85C5C;
+    font-size: 14px;
 }
 
 .quiet-note {
-    font-size: 14px;
     color: #9B8F80;
-    margin-top: 24px;
+    font-size: 14px;
     line-height: 1.5;
+    margin-top: 24px;
+}
+
+.hub-header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #E6DDD2;
+    margin-bottom: 20px;
+}
+
+.date-today {
+    color: #867B6E;
+    margin-top: 4px;
+    font-size: 14px;
+}
+
+.hub-body {
+    padding-top: 10px;
+}
+
+.add-task-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.add-task-row .text-input {
+    margin-bottom: 0;
+    flex: 1;
+}
+
+.btn-add {
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 10px;
+    background: #E8D9C5;
+    color: #4A4036;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.task-list {
+    margin-top: 20px;
+}
+
+.task-card {
+    background: white;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-left: 4px solid #6B9A9C;
+}
+
+.task-text {
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.task-claimed {
+    color: #2E7D32;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.btn-claim {
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 10px 14px;
+    background: #E6F3E6;
+    color: #2E7D32;
+}
+
+.empty-state {
+    text-align: center;
+    color: #9B8F80;
+    padding: 40px 20px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 9999;
+}
+
+.toast.show {
+    opacity: 1;
+}
