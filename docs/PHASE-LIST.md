@@ -1,162 +1,356 @@
-PHASE 0
+# Kinly Care Development Phases
+
+## Phase 0
 Foundation ✅
 
-Files:
-- index.html
-- styles.css
-- script.js
-- Capacitor
-- APK pipeline
+- Capacitor Setup
+- APK Build Pipeline
+- Repository Structure
+- Basic Branding
+- Local Storage
 
-Features:
+---
+
+## Phase 1
+Family Coordination MVP
+
+- Dashboard
 - Create Family
 - Join Family
 - Invite Code
-- Local Storage
-
-────────────────────
-
-PHASE 1
-Family Coordination MVP
-
-Screens:
-- Dashboard
-- Family
-- Tasks
-
-Features:
-- Family Members
-- Invite Member
-- Remove Member
+- Family Hub
 - Add Task
 - Claim Task
 - Unclaim Task
 - Complete Task
 - Leave Family
 
-────────────────────
+Files:
+- index.html
+- styles.css
+- script.js
 
-PHASE 2
-Shared Sync
+---
 
-Features:
-- Cloud Database
-- Shared Families
-- Real-time Task Updates
-- Shared Member List
-- Shared Task Status
+## Phase 2
+Bottom Navigation
 
-────────────────────
+- Navigation Bar
+- Dashboard Tab
+- Tasks Tab
+- Family Tab
+- Settings Tab
 
-PHASE 3
+---
+
+## Phase 3
+Family Members
+
+- Members Screen
+- Member List
+- Add Member
+- Remove Member
+- Member Roles
+
+---
+
+## Phase 4
+Invite Management
+
+- Invite History
+- Active Invites
+- Revoke Invite
+- Share Invite
+
+---
+
+## Phase 5
+Task Management
+
+- Open Tasks
+- Claimed Tasks
+- Completed Tasks
+- Archive Tasks
+
+---
+
+## Phase 6
+Task Assignment
+
+- Assign Member
+- Reassign Task
+- Due Dates
+- Priority
+
+---
+
+## Phase 7
 Updates Board
 
-Screens:
-- Updates
+- Family Updates
+- Care Notes
+- Timeline View
 
-Features:
-- Daily Notes
-- Care Updates
-- Photos
-- Activity Timeline
+---
 
-────────────────────
+## Phase 8
+Photo Updates
 
-PHASE 4
-Calendar
+- Upload Photo
+- View Photos
+- Photo Notes
 
-Screens:
-- Calendar
+---
 
-Features:
-- Appointments
-- Visits
-- Shifts
-- Reminders
-- Shared Diary
+## Phase 9
+Calendar Foundation
 
-────────────────────
+- Calendar Screen
+- Month View
+- Day View
 
-PHASE 5
-Medication
+---
 
-Screens:
-- Medication
+## Phase 10
+Appointments
 
-Features:
+- Create Appointment
+- Edit Appointment
+- Appointment Reminders
+
+---
+
+## Phase 11
+Visits & Shifts
+
+- Care Visits
+- Family Shifts
+- Schedule View
+
+---
+
+## Phase 12
+Medication Foundation
+
+- Medication Screen
 - Medication List
+
+---
+
+## Phase 13
+Medication Tracking
+
 - Mark Taken
-- History
-- Missed Doses
-- Confirmation Log
+- Missed Dose
+- Dose Confirmation
 
-────────────────────
+---
 
-PHASE 6
+## Phase 14
+Medication History
+
+- History Log
+- Daily View
+- Weekly View
+
+---
+
+## Phase 15
 Documents
 
-Screens:
-- Documents
+- Documents Screen
+- Upload File
+- View File
 
-Features:
-- Care Plans
-- Letters
-- Hospital Documents
-- Contacts
-- Photo Storage
+---
 
-────────────────────
+## Phase 16
+Contacts
 
-PHASE 7
+- GP
+- Hospital
+- Pharmacy
+- Emergency Contacts
+
+---
+
+## Phase 17
 Dashboard V2
 
-Features:
-- Today View
-- Upcoming Tasks
+- Today's Tasks
 - Upcoming Appointments
-- Medications Due
+- Medication Due
 - Recent Updates
 
-────────────────────
+---
 
-PHASE 8
-Care Council
+## Phase 18
+Notifications
 
-Screens:
-- Care Council
+- Appointment Alerts
+- Medication Alerts
+- Task Alerts
 
-Features:
-- Solon
-- Lumen
-- Vertex
-- Prism
-- Ripple
-- Decision Records
+---
 
-────────────────────
+## Phase 19
+Data Export
 
-PHASE 9
-Settings
+- Export JSON
+- Export PDF
+- Backup File
 
-Screens:
-- Settings
+---
 
-Features:
+## Phase 20
+Privacy & Settings
+
 - Profile
 - Family Settings
-- Export Data
-- Privacy
+- Privacy Controls
 - About
 
-────────────────────
+---
 
-RELEASE 1.0
+## Phase 21
+Care Council Foundation
 
-Bottom Navigation:
+- Council Screen
+- Decision Entry
+- Decision History
+
+---
+
+## Phase 22
+Solon Perspective
+
+- Possibilities View
+
+---
+
+## Phase 23
+Lumen Perspective
+
+- Exploration View
+
+---
+
+## Phase 24
+Vertex Perspective
+
+- Direction View
+
+---
+
+## Phase 25
+Prism Perspective
+
+- Memory View
+
+---
+
+## Phase 26
+Ripple Perspective
+
+- Balance View
+
+---
+
+## Phase 27
+Council Summary
+
+- Side-by-Side Perspectives
+- Family Decision Record
+
+---
+
+## Phase 28
+Cloud Sync Foundation
+
+- Shared Database
+- Family Sync
+
+---
+
+## Phase 29
+Shared Tasks
+
+- Multi-Device Tasks
+- Shared Completion Status
+
+---
+
+## Phase 30
+Shared Updates
+
+- Shared Notes
+- Shared Photos
+
+---
+
+## Phase 31
+Shared Calendar
+
+- Shared Appointments
+- Shared Reminders
+
+---
+
+## Phase 32
+Offline Sync
+
+- Local Cache
+- Sync Recovery
+
+---
+
+## Phase 33
+Polish
+
+- Error Handling
+- Empty States
+- Loading States
+
+---
+
+## Phase 34
+Accessibility
+
+- Larger Text
+- Better Contrast
+- Accessible Controls
+
+---
+
+## Phase 35
+Release Candidate
+
+- Bug Fixes
+- Performance Pass
+- APK Testing
+
+---
+
+## Version 1.0
+
+Main Navigation:
 
 🏠 Dashboard
+
 ✅ Tasks
+
 📅 Calendar
+
 💊 Medication
+
 👨‍👩‍👧‍👦 Family
+
 ⚙️ Settings
+
+Extra Areas:
+
+📝 Updates
+
+📄 Documents
+
+🤍 Care Council
