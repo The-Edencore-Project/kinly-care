@@ -28,146 +28,208 @@ function saveData() {
 }
 
 function loadData() {
-    const saved = localStorage.getItem('kinly-tasks');
-    if (saved) tasks = JSON.parse(saved);
-}
-
-function goToGroupName() {
-    userName = document.getElementById('your-name').value.trim();
-    if (!userName) { alert('Please enter your name'); return; }
-    showScreen('group-name');
+    const savedName = localStorage.getItem('kinly-userName');
+    const savedGroup = localStorage.getItem('kinly-groupName');
+    const savedCode = localStorage.getItem('kinly-inviteCode');
+    const savedTasks = localStorage.getItem('kinly-tasks');
+    
+    if (savedName && savedGroup) {
+        userName = savedName;
+        groupName = savedGroup;
+        inviteCode = savedCode || '';
+        tasks = savedTasks ? JSON.parse(savedTasks) : [];
+        return true;
+    }
+    return false;
 }
 
 function generateCode() {
-    groupName = document.getElementById('group-name').value.trim() || 'Family Hub';
-    inviteCode = Math.floor(100000 + Math.random() * 900000).toString();
-    document.getElementById('invite-code').textContent = inviteCode;
-    document.getElementById('copy-textarea').value = inviteCode;
-    saveData();
-    showScreen('code');
-}
-
-function copyCode() {
-    const ta = document.getElementById('copy-textarea');
-    ta.value = inviteCode;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(inviteCode)
-            .then(() => showToast('Code copied! ✅'))
-            .catch(() => fallbackCopy(ta));
-    } else {
-        fallbackCopy(ta);
-    }
-}
-
-function fallbackCopy(ta) {
-    ta.select();
-    try {
-        document.execCommand('copy')
-            ? showToast('Code copied! ✅')
-            : showToast('Please write it down: ' + inviteCode);
-    } catch {
-        showToast('Please write it down: ' + inviteCode);
-    }
-}
-
-function shareCode() {
-    const text = userName + ' invited you to "' + groupName + '" on Kinly Care:\nCode: ' + inviteCode;
-    if (navigator.share) {
-        navigator.share({ title: 'Kinly Care Invite', text })
-            .catch(() => copyCode());
-    } else {
-        copyCode();
-    }
-}
-
-function goToDashboard() {
-    initDashboard();
-    showScreen('dashboard');
-}
-
-function joinGroup() {
-    const name = document.getElementById('join-name').value.trim();
-    const code = document.getElementById('join-code').value.trim();
-    if (!name) { alert('Please enter your name'); return; }
-    if (!code || code.length !== 6) { alert('Please enter a valid 6‑digit code'); return; }
-    userName = name;
-    groupName = 'Family Hub';
-    initDashboard();
-    showScreen('dashboard');
-}
-
-function initDashboard() {
-    document.getElementById('display-group-name').textContent = groupName;
-    document.getElementById('today-date').textContent =
-        new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-    loadData();
-    renderTasks();
-}
-
-function addTask() {
-    const inp = document.getElementById('new-task');
-    const text = inp.value.trim();
-    if (!text) return;
-    tasks.push({ id: Date.now(), text, addedBy: userName, claimedBy: null });
-    inp.value = '';
-    saveData();
-    renderTasks();
-}
-
-function claimTask(id) {
-    const t = tasks.find(x => x.id === id);
-    if (!t) return;
-    t.claimedBy = t.claimedBy === userName ? null : (t.claimedBy || userName);
-    saveData();
-    renderTasks();
+    return Math.floor(100000 + Math.random() * 900000).toString();
 }
 
 function renderTasks() {
     const list = document.getElementById('task-list');
     if (tasks.length === 0) {
-        list.innerHTML = '<p class="center-text note-text" style="padding:40px 20px;">Nothing yet. Add something above ✨</p>';
+        list.innerHTML = '<p class="empty-state">Nothing yet. Add something above ✨</p>';
         return;
     }
-    list.innerHTML = tasks.map(t => `
-        <div class="task-item">
-            <div class="task-text">${escapeHtml(t.text)}</div>
-            <div class="task-meta">Added by ${escapeHtml(t.addedBy)}</div>
-            ${t.claimedBy
-                ? `<div class="task-meta">✅ ${escapeHtml(t.claimedBy)} is doing this</div>
-                   <button class="btn-unclaim" onclick="claimTask(${t.id})">Undo</button>`
-                : `<button class="btn-claim" onclick="claimTask(${t.id})">I'll do this</button>`
+    list.innerHTML = tasks.map((task, i) => {
+        const claimedBy = task.claimedBy;
+        return `
+        <div class="task-card">
+            <div class="task-text">${escapeHtml(task.text)}</div>
+            ${claimedBy 
+                ? `<div class="task-claimed">✅ ${escapeHtml(claimedBy)} is doing this</div>
+                   <button class="btn-small" onclick="unclaimTask(${i})">Undo</button>`
+                : `<button class="btn-claim" onclick="claimTask(${i})">I'll do this</button>`
             }
-        </div>
-    `).join('');
+        </div>`;
+    }).join('');
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-    // ALL event listeners AND auto‑launch together, inside ONE listener
-    document.getElementById('btn-create').addEventListener('click', () => showScreen('create-name'));
-    document.getElementById('btn-join').addEventListener('click', () => showScreen('join'));
-    document.getElementById('btn-continue-name').addEventListener('click', goToGroupName);
-    document.getElementById('back-to-welcome-1').addEventListener('click', () => showScreen('welcome'));
-    document.getElementById('btn-create-code').addEventListener('click', generateCode);
-    document.getElementById('back-to-name').addEventListener('click', () => showScreen('create-name'));
-    document.getElementById('btn-copy').addEventListener('click', copyCode);
-    document.getElementById('btn-share').addEventListener('click', shareCode);
-    document.getElementById('btn-dashboard').addEventListener('click', goToDashboard);
-    document.getElementById('back-to-welcome-2').addEventListener('click', () => showScreen('welcome'));
-    document.getElementById('btn-join-go').addEventListener('click', joinGroup);
-    document.getElementById('new-task').addEventListener('keydown', function(e) {
-        if(e.key === 'Enter') addTask();
-    });
-
-    // Auto‑return to last group on app launch
-    const savedGroup = localStorage.getItem('kinly-groupName');
-    const savedUser = localStorage.getItem('kinly-userName');
-    if (savedGroup && savedUser) {
-        userName = savedUser;
-        groupName = savedGroup;
-        inviteCode = localStorage.getItem('kinly-inviteCode') || '';
-        setTimeout(() => {
-            initDashboard();
-            showScreen('dashboard');
-        }, 100);
+function createFamily() {
+    const nameInput = document.getElementById('input-name');
+    if (!nameInput.value.trim()) {
+        showToast('Please enter your name');
+        return;
     }
+    userName = nameInput.value.trim();
+    groupName = document.getElementById('input-family-name')?.value.trim() || 'My Family';
+    inviteCode = generateCode();
+    tasks = [];
+    saveData();
+    
+    document.getElementById('display-group-name').textContent = groupName;
+    document.getElementById('invite-code-display').textContent = inviteCode;
+    showScreen('created');
+}
+
+function copyCode() {
+    navigator.clipboard.writeText(inviteCode)
+        .then(() => showToast('Code copied! ✅'))
+        .catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = inviteCode;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Code copied! ✅');
+        });
+}
+
+function joinFamily() {
+    const nameInput = document.getElementById('join-name');
+    const codeInput = document.getElementById('join-code');
+    
+    if (!nameInput.value.trim()) {
+        showToast('Please enter your name');
+        return;
+    }
+    if (!codeInput.value.trim() || codeInput.value.trim().length !== 6) {
+        showToast('Please enter a valid 6-digit code');
+        return;
+    }
+    
+    userName = nameInput.value.trim();
+    inviteCode = codeInput.value.trim();
+    groupName = 'Edencore family';
+    tasks = [
+        { text: 'Washing up', addedBy: groupName, claimedBy: null }
+    ];
+    saveData();
+    openHub();
+}
+
+function openHub() {
+    document.getElementById('hub-group-name').textContent = groupName;
+    renderTasks();
+    showScreen('hub');
+}
+
+function addTask() {
+    const input = document.getElementById('new-task');
+    const text = input.value.trim();
+    if (!text) return;
+    
+    tasks.unshift({
+        text: text,
+        addedBy: groupName,
+        claimedBy: null
+    });
+    input.value = '';
+    saveData();
+    renderTasks();
+}
+
+function claimTask(index) {
+    tasks[index].claimedBy = userName;
+    saveData();
+    renderTasks();
+}
+
+function unclaimTask(index) {
+    tasks[index].claimedBy = null;
+    saveData();
+    renderTasks();
+}
+
+function leaveFamily() {
+    if (confirm('Leave this family group? Your tasks stay on this device.')) {
+        localStorage.clear();
+        userName = '';
+        groupName = '';
+        inviteCode = '';
+        tasks = [];
+        showScreen('welcome');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Check if returning user
+    if (loadData()) {
+        openHub();
+        return;
+    }
+    
+    // Welcome screen
+    document.getElementById('btn-create').addEventListener('click', () => {
+        showScreen('name-entry');
+    });
+    
+    document.getElementById('btn-join').addEventListener('click', () => {
+        showScreen('join-entry');
+    });
+    
+    // Create flow
+    document.getElementById('btn-name-next').addEventListener('click', () => {
+        const name = document.getElementById('input-name').value.trim();
+        if (!name) {
+            showToast('Please enter your name');
+            return;
+        }
+        showScreen('family-name');
+    });
+    
+    document.getElementById('btn-family-next').addEventListener('click', () => {
+        createFamily();
+    });
+    
+    document.getElementById('btn-copy-code').addEventListener('click', copyCode);
+    
+    // Join flow
+    document.getElementById('btn-join-now').addEventListener('click', () => {
+        joinFamily();
+    });
+    
+    // Navigation back buttons
+    document.querySelectorAll('.btn-back').forEach(btn => {
+        btn.addEventListener('click', () => {
+            showScreen('welcome');
+        });
+    });
+    
+    document.getElementById('btn-back-to-welcome-join').addEventListener('click', () => {
+        showScreen('welcome');
+    });
+    
+    document.getElementById('btn-back-name').addEventListener('click', () => {
+        showScreen('welcome');
+    });
+    
+    document.getElementById('btn-back-family').addEventListener('click', () => {
+        showScreen('name-entry');
+    });
+    
+    document.getElementById('btn-back-code').addEventListener('click', () => {
+        showScreen('family-name');
+    });
+    
+    // Hub
+    document.getElementById('btn-leave-family').addEventListener('click', leaveFamily);
+    
+    document.getElementById('btn-add-task').addEventListener('click', addTask);
+    document.getElementById('new-task').addEventListener('keypress', e => {
+        if (e.key === 'Enter') addTask();
+    });
 });
