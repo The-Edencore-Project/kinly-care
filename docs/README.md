@@ -105,3 +105,5 @@ Kinly Care is **pull-based**: tasks sit in a shared pool. You take one only when
 > *Kinly Care isn't about managing care. It's about family showing up for each other — gently, voluntarily, and without guilt.*
 
 **Build it simple. Keep it kind.** ✨
+
+**Simple is hard. Keep protecting it.**
