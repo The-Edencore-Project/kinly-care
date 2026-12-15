@@ -37,14 +37,19 @@ Kinly Care is **pull-based**: tasks sit in a shared pool. You take one only when
 ### 📝 The Family Hub — The Heart of the App
 - ✅ **Add a task:** *"What needs doing? Tap to add…"*
 - ✅ **Claim a task:** One tap → **"I'll do this"** → becomes ✅ *"Taken by [Name]"*
-- ✅ **See who added it** — Small, unobtrusive attribution
+- ✅ **See who added it** — Small avatar + name, clean and unobtrusive
 - ✅ **See today's date** — Clear gentle context
 - ✅ **Empty state:** *"Nothing yet. What needs doing today?"*
 - ✅ **Two simple views:** Today / This Week
-- ✅ **People screen:** See who's in your circle, share code, change your name
+- ✅ **People screen:** See who's in your circle, share code, change your name/emoji
 
 ### 🎨 Design Principles
-- ✅ **Calm aesthetic** — Warm soft cream, gentle typography, generous spacing
+
+> **GOLDEN RULE #1: People = avatars. Tasks = text. Keep it clean.** 🫂
+
+- ✅ **People get an avatar** — simple friendly illustration or chosen emoji, so everyone recognises each other at a glance
+- ✅ **Tasks stay plain text** — no icons, no categories, no clutter. Just what needs doing
+- ✅ **Calm aesthetic** — Warm soft cream background, gentle orange/sage accents, generous whitespace
 - ✅ **No loud notifications** — Everything is quiet and voluntary
 - ✅ **Privacy first** — No tracking, no public profiles, private circles only
 - ✅ **Kind language always** — *"I'll do this"*, never *"Assign"* or *"Must do"*
@@ -62,22 +67,21 @@ Kinly Care is **pull-based**: tasks sit in a shared pool. You take one only when
 | ❌ Medication trackers / appointments | Those belong to formal medical apps — we do informal care |
 | ❌ Reminders / alarms | If someone forgets, someone else can step forward gently |
 | ❌ Photos / journals | Nice later, but not essential for MVP |
+| ❌ Task icons / categories | **Golden Rule** — Tasks = text. No clutter. |
 | ❌ Gamification / badges | Helping family isn't a game |
 
 > **Your greatest strength is what you choose NOT to build.**
 
 ---
 
-## 📱 The 6 Core Screens
+## 📱 The 4 Core Screens
 
 | # | Screen | Purpose |
 |---|--------|---------|
 | 1 | **Welcome** | Create or join a circle — your first impression |
-| 2 | **Create Family** | Name your care circle (e.g. "Jane's Care") |
-| 3 | **Invite Code** | Get your unique 6-digit code to share with family |
-| 4 | **Join Circle** | Enter a code to join someone's group |
-| 5 | **Family Hub** | The task board — what needs doing, who's helping |
-| 6 | **People** | Who's in your circle, share code, manage your profile |
+| 2 | **Create & Invite Code** | Name your circle → get your 6-digit code → share it |
+| 3 | **Join Circle** | Enter a code to join someone's group |
+| 4 | **Family Hub** | Tasks, people, everything in one calm view |
 
 ---
 
@@ -94,7 +98,7 @@ Kinly Care is **pull-based**: tasks sit in a shared pool. You take one only when
 **NEVER add something just because we *can*.** Only add a feature when:
 - Multiple real families are asking for it
 - It solves a problem that genuinely blocks them
-- It doesn't make the app feel heavier or busier
+- It doesn't break **Golden Rule #1** or make the app feel heavier/busier
 
 > **Simple is hard. Keep protecting it.** 🫂
 
@@ -105,5 +109,3 @@ Kinly Care is **pull-based**: tasks sit in a shared pool. You take one only when
 > *Kinly Care isn't about managing care. It's about family showing up for each other — gently, voluntarily, and without guilt.*
 
 **Build it simple. Keep it kind.** ✨
-
-**Simple is hard. Keep protecting it.**
